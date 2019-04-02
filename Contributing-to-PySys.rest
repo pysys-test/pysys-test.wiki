@@ -1,0 +1,16 @@
+=================================
+Contributing to PySys development
+=================================
+
+.. image:: https://travis-ci.com/ben-spiller/pysys-ci-spike.svg?branch=master
+    :target: https://travis-ci.com/ben-spiller/pysys-ci-spike
+
+Making PySys awesome is a community effort! 
+
+Whether you have a great idea for a new PySys feature or think you've found bug we'd love to hear from you. 
+
+If you found a bug or have a (fairly well-formed and specific) enhancement idea, go ahead and create an issue on https://github.com/pysys-test/pysys-test/issues.
+
+If you want to have a go at fixing a bug or adding a feature yourself, even better! Just create a pull request. For any 
+really major, controversial, or compatibility-breaking changes please create an issue first so it 
+can be discussed and tracked. For anything big, we recommend creating a draft pull request early and pushing changes often, to allow feedback during the development process. 
