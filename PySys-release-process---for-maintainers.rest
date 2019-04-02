@@ -58,6 +58,8 @@ Steps for releasing
 
     python -m pip install PySys
 
+  Note that the is often a delay of several minutes between the new release appearing on PyPi and pip actually being able to see it
+
 - Go to https://github.com/pysys-test/pysys-test/releases, edit the new release and hit "Publish", which will also create the tag. 
 
 Steps for starting the next release
