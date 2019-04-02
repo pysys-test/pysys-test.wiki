@@ -18,7 +18,8 @@ Steps for releasing
 
 - Finalize metadata in `setup.py`, for example checking that any changes in supported Python version(s) and OSes are clearly indicated. 
 
-- Manual tests - happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test to make sure it still works using:: 
+- Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test to make sure it still works using:: 
+
    pysys run -a manual
 
 - We always issue releases from the `release` branch, so merge changes from `master` onto that branch::
