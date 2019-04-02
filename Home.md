@@ -1,1 +1,3 @@
-Welcome to the pysys-test wiki!
+See:
+* [Contributing to PySys]
+* [PySys release process for maintainers]
