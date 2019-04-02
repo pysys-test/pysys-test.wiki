@@ -2,8 +2,11 @@
 Contributing to PySys development
 =================================
 
-.. image:: https://travis-ci.com/ben-spiller/pysys-ci-spike.svg?branch=master
-    :target: https://travis-ci.com/ben-spiller/pysys-ci-spike
+.. image:: https://travis-ci.com/pysys-test/pysys-test.svg?branch=master
+	:target: https://travis-ci.com/pysys-test/pysys-test
+
+.. image:: https://codecov.io/gh/pysys-test/pysys-test/branch/master/graph/badge.svg
+	:target: https://codecov.io/gh/pysys-test/pysys-test
 
 Making PySys awesome is a community effort! 
 
