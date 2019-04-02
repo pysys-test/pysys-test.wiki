@@ -12,8 +12,69 @@ Making PySys awesome is a community effort!
 
 Whether you have a great idea for a new PySys feature or think you've found bug we'd love to hear from you. 
 
-If you found a bug or have a (fairly well-formed and specific) enhancement idea, go ahead and create an issue on https://github.com/pysys-test/pysys-test/issues.
+If you found a bug or have an enhancement idea, go ahead and create an issue on https://github.com/pysys-test/pysys-test/issues.
 
 If you want to have a go at fixing a bug or adding a feature yourself, even better! Just create a pull request. For any 
 really major, controversial, or compatibility-breaking changes please create an issue first so it 
-can be discussed and tracked. For anything big, we recommend creating a draft pull request early and pushing changes often, to allow feedback during the development process. 
+can be discussed and tracked.  
+
+Branches and permissions
+------------------------
+The pysys-test repository has 3 special branches:
+* master - is the main development branch which collects the changes planned for the next release
+* release - is the branch that changes from master go onto once they're final, and is used to generate the API documentation
+* gh-pages - contains generated HTML API documentation for the code on the release branch
+
+Any other branches are for in-progress features or fixes. 
+
+The usual way for the community to contribute changes to PySys is to fork the repository, push your local changes to your fork, and then create a GitHub pull request to request your changes to be merged into the master branch of the main pysys-test repository. If you wish you can set up your own Travis CI run for your fork of the repository under your personal account.
+
+People who have contributed regularly and significantly to PySys may be granted "write" permission to our repository, in which case they can create their own branches directly in the pysys-test repository without forking. This allows collaborative working on new features with other team members inside the main repository. Once the changes on the branch are ready, they can issue a pull request to get them merged into master, just as with any other user. 
+
+The project administrators may sometimes push changes directly to master, but as a matter of policy this should be used only for minor/trivial changes; pull requests should still be issued for anything big or controversial so that everything can go through a proper review process. 
+
+Pull requests and quality standards
+-----------------------------------
+If you want to have a go at adding or fixing something in PySys, create a fork (or if you're a core maintainer, a branch on the main repository) to work on your changes. 
+
+Remember to write and update the internal PySys tests as you go - quality comes from testing throughout the development process not leaving it all until the end. It's also good practice to write and update API doc strings and CHANGELOG content while you develop, to make sure nothing is forgotten. 
+
+For any big or controversial pull requests, we recommend creating a draft pull request early and pushing changes often, to allow feedback during the development process.
+
+When you think you're ready to submit a final "pull request" for integration into the main development branch, please run through this checklist:
+- Consider backwards compatibility implications. Be careful to avoid breaking existing 
+testcases if at all possible (perhaps using a project configuration option to explicitly enable breaking changes). 
+- Ensure you have testcases in place for all new or changed functionality. 
+- Ensure your code and tests work for both Python 2.7 and Python 3.x. Check the Travis CI jobs are passing on your branch to help with this. 
+- Use `__all__ = [...]` in all new modules to explicitly specify which symbols should be exported, and add `@undocumented` for any that should not become public API that users may rely on. It's hard to remove things once they've been documented so be careful to avoid exposing internals. 
+- If you are introducing a new set of related constants try to use enums/classes or a new module to namespace them, and consider carefully which module is the most logical home. The catch-all `constants.py` module is already a bit too large in terms of the number of symbols it exports. 
+- Check code coverage if possible - see link at the top of this page to our codecov project. Add "# pragma: no cover" if you have a branch that you really think can't and doesn't need to be tested. 
+- Ensure you have clear API documentation comments (currently epydoc) added/updated for any API changes such as new methods or parameters. The Travis CI job will fail if there are errors or broken links in your API doc (or .rst files). 
+- Ensure you have CHANGELOG.rst updates describing the change from an end-user perspective. 
+- Ensure you use tabs not spaces for indentation, which is the convention we're chosen for PySys. 
+- Use a clear git commit message considely describing the change. 
+
+The code, test and doc changes in the pull request will be reviewed by at least one of the PySys project maintainers to ensure that our (reassuringly high :) ) quality standards are met, and then it will either be merged to the master branch ready for the next release or sent back with comments. 
+
+Use separate pull requests for unrelated changes, since otherwise it is hard to separate them out if needed. 
+
+Development environment
+-----------------------
+All you really need to work on this codebase is to git clone the pysys-test repository. 
+
+While working on the codebase you won't want to be (re-)installing PySys each time you make a change, so you may find it convenient to set up an alias or shell script to run PySys like this::
+
+   PYTHONPATH=<path goes here>/pysys-test python -m pysys run <args>
+
+There are several Python modules you may wish to install. The easiest way to do this would be in a `venv` (isolated virtual environment):
+- `pip install pywin32 colorama` - dependencies required on Windows (only)
+- `pip install --upgrade setuptools wheel` - latest versions of these are required to be able to generate packages using `pysys-test/setup.py`
+- `pip install coverage` - required to locally generate Python code coverage reports. `pysys-examples/internal/utilities/scripts/coverage_pysys.py` for a utility script to generate the report
+- `pip install rstcheck` - utility you can run on `pysys-test/*.rst` to check that your edits to reStructured text files are valid
+- `pip install epydoc` - used to locally generate HTML API documentation (and check it has no errors); this can only be installed into Python 2.7. See `.travis.yml` for the command line used to build the epydoc, which you can copy and run standalone. 
+
+Getting in touch
+----------------
+If you have any questions not answered here, please get in touch: pysys-dev@googlegroups.com. 
+
+Happy coding!
