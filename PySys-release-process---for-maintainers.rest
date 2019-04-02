@@ -1,0 +1,70 @@
+This page documents what the core maintainers do when we're ready to release a new version of PySys. 
+
+Pre-requisites
+--------------
+- Ensure you have an account on both https://test.pypi.org/ and https://pypi.org/ and that your account is listed as a maintainer of the PySys project
+
+- Install `twine` which is used for uploading to PyPi. We recommend using Python3 and a venv. To install it, just run::
+     python -m pip install --upgrade twine
+
+Steps for releasing
+-------------------
+- Check CI is passing on all platforms and Python versions
+
+- Update copyright year in all files. 
+
+- Finalize README and CHANGELOG: do a spell-check, and look over the formatting of the readme and changelog. If necessary, restructure the CHANGELOG to ensure the order is logical and add subsections if there are a lot of changes. Add a high-level summary of the main changes at the top. 
+
+- Finalize metadata in `setup.py`, for example checking that any changes in supported Python version(s) and OSes are clearly indicated. 
+
+- Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test to make sure it still works using:: 
+   pysys run -a manual
+
+- We always issue releases from the `release` branch, so merge changes from `master` onto that branch::
+  git checkout release
+  git merge master
+
+- And then update the final version number (typically by removing and .devX or .beta suffixes) by editing both `VERSION` and `pysys/__init__.py`. Commit and push changes. 
+
+- From GitHub, check all links in the README and CHANGELOG are correct. 
+
+- Travis CI will now run a build of the `release` branch; you can check status on https://travis-ci.com/pysys-test/pysys-test. Check all jobs have passed. 
+
+- Once completed, the API documentation will have been generated and uploaded to https://pysys-test.github.io/pysys-test/. Check that the doc looks correct, and particularly that the version number and build date are correct. 
+
+- The Travis job should have generated a "draft" (initially private) release in https://github.com/pysys-test/pysys-test/releases. Edit the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. 
+
+- Download each of the zip/tar.gz files and check they unzip OK. Detailed verification isn't necessary as the samples are already auto-tested. 
+
+- Download the .whl file and upload it to the PyPi test instance. Note that it is not possible to upload again without changing the version number (and not possible to delete the previous upload!) so only do this once everything is final. To upload::
+
+    twine upload --repository-url https://test.pypi.org/legacy/ PySys_XXX.whl
+
+- Go to https://test.pypi.org/project/PySys/ and check that all the links work, and all the metadata looks correct. 
+
+- Manually test installation from Test PyPi. You probably want to run this from a virtual environment (venv) on Windows::
+  
+    python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple PySys
+
+- Check that you can launch PySys and that you can run some tests. The uninstall PySys with `python -m pip uninstall PySys`. 
+
+- Finally perform the real upload::
+
+    twine upload PySys_XXX.whl
+
+- Do final sanity check of links from https://pypi.org/project/PySys/ and that you can install it with::
+
+    python -m pip install PySys
+
+- Go to https://github.com/pysys-test/pysys-test/releases, edit the new release and hit "Publish", which will also create the tag. 
+
+Steps for starting the next release
+-----------------------------------
+
+- Merge from `release` back to `master`.
+
+- Update the version number by incrementing it, and adding a suffix to indicate it's currently a development release, typically `.dev`. The new version number needs to go into both `VERSION` and `pysys/__init__.py`. 
+
+- Edit `CHANGELOG.rst` to create a new section at the top for the new release, and move the content pertaining to the previous release down into the "Release History" section. 
+
+- Commit and push changes. 
