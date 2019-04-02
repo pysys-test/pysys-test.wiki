@@ -1,3 +1,3 @@
 See:
-* [Contributing to PySys](xxx)
-* [PySys release process for maintainers]
+* [Contributing to PySys](../Contributing-to-PySys)
+* [PySys release process for maintainers](../PySys-release-process---for-maintainers)
