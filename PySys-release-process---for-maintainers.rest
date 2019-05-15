@@ -23,8 +23,9 @@ Steps for releasing
    pysys run -a manual
 
 - We always issue releases from the `release` branch, so merge changes from `master` onto that branch::
-  git checkout release
-  git merge master
+
+   git checkout release
+   git merge master
 
 - And then update the final version number (typically by removing and .devX or .beta suffixes) by editing both `VERSION` and `pysys/__init__.py`. Commit and push changes. 
 
