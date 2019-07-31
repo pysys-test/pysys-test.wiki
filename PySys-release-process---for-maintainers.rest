@@ -68,7 +68,7 @@ Steps for starting the next release
 
 - Merge from `release` back to `master`.
 
-- Update the version number by incrementing it, and adding a suffix to indicate it's currently a development release, typically `.dev`. The new version number needs to go into both `VERSION` and `pysys/__init__.py`. 
+- Update the version number by incrementing it, and adding a suffix to indicate it's currently a development release, typically `.dev1`. The new version number needs to go into both `VERSION` and `pysys/__init__.py`. 
 
 - Edit `CHANGELOG.rst` to create a new section at the top for the new release, and move the content pertaining to the previous release down into the "Release History" section. 
 
