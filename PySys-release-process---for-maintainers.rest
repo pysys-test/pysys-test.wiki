@@ -1,6 +1,6 @@
 This page documents what the core maintainers do when we're ready to release a new version of PySys. 
 
-Pre-requisites
+Prerequisites
 --------------
 - Ensure you have an account on both https://test.pypi.org/ and https://pypi.org/ and that your account is listed as a maintainer of the PySys project
 
@@ -17,6 +17,8 @@ Steps for releasing
 - Finalize README and CHANGELOG: do a spell-check, and look over the formatting of the readme and changelog. If necessary, restructure the CHANGELOG to ensure the order is logical and add subsections if there are a lot of changes. Add a high-level summary of the main changes at the top. 
 
 - Finalize metadata in `setup.py`, for example checking that any changes in supported Python version(s) and OSes are clearly indicated. 
+
+- Update sample project file to require the latest version.
 
 - Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test to make sure it still works using:: 
 
