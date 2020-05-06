@@ -65,6 +65,8 @@ Steps for releasing
 
 - Go to https://github.com/pysys-test/pysys-test/releases, edit the new release and hit "Publish", which will also create the tag. 
 
+- E-mail pysys-dev@googlegroups.com to make sure everyone knows about it, and maybe the https://www.linkedin.com/groups/3698281/ linked in group
+
 Steps for starting the next release
 -----------------------------------
 
