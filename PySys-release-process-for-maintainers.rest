@@ -10,7 +10,9 @@ Prerequisites
 
 Steps for releasing
 -------------------
-- Check CI is passing on all platforms and Python versions
+- Check Travis CI (the main one) is passing on all platforms and Python versions
+
+- Review the https://github.com/pysys-test/pysys-test/actions results especially cookbook to check the (deliberate) test failures there are reported in a good way in the GitHub Actions UI and there are no hangs. This is in case we - or GitHub - change something that breaks the integration. (note the samples are tested by the main Travis CI run, so here we're just checking they also work under GH)
 
 - Update copyright year in all files. 
 
@@ -18,9 +20,7 @@ Steps for releasing
 
 - Finalize metadata in `setup.py`, for example checking that any changes in supported Python version(s) and OSes are clearly indicated. 
 
-- Update sample project file to require the latest version.
-
-- Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test to make sure it still works using:: 
+- Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test under samples/cookbook/test to make sure it still works using:: 
 
    pysys run -a manual
 
@@ -39,7 +39,7 @@ Steps for releasing
 
 - The Travis job should have generated a "draft" (initially private) release in https://github.com/pysys-test/pysys-test/releases. Edit the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. 
 
-- Download each of the zip/tar.gz files and check they unzip OK. Detailed verification isn't necessary as the samples are already auto-tested. 
+- Download each of the zip/tar.gz files and check they unzip OK, and don't contain any unexpected __xxx or Output/ directories. Detailed verification isn't necessary as the samples are already auto-tested. 
 
 - Download the .whl file and upload it to the PyPi test instance. Note that it is not possible to upload again without changing the version number (and not possible to delete the previous upload!) so only do this once everything is final. To upload::
 
@@ -63,6 +63,8 @@ Steps for releasing
 
   Note that the is often a delay of several minutes between the new release appearing on PyPi and pip actually being able to see it
 
+- Run samples/release_samples.py and follow the instructions there to commit and push the samples for the new PySys release to the separate repos where they live under https://github.com/pysys-test/. Check the GitHub Actions run for them is passing (or in the case of "cookbook", not hanging and with only the expected failures). 
+
 - Go to https://github.com/pysys-test/pysys-test/releases, edit the new release and hit "Publish", which will also create the tag. 
 
 - E-mail pysys-dev@googlegroups.com to make sure everyone knows about it, and maybe the https://www.linkedin.com/groups/3698281/ linked in group
@@ -73,6 +75,8 @@ Steps for starting the next release
 - Merge from `release` back to `master`.
 
 - Update the version number by incrementing it, and adding a suffix to indicate it's currently a development release, typically `.dev1`. The new version number needs to go into both `VERSION` and `pysys/__init__.py`. 
+
+- Update pysysproject.xml and pysys-test.yml files under samples/ to specify the new version (without the .devN suffix).
 
 - Edit `CHANGELOG.rst` to create a new section at the top for the new release, and move the content pertaining to the previous release down into the "Release History" section. 
 
