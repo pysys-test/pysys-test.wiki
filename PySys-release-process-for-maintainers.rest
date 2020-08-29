@@ -81,3 +81,8 @@ Steps for starting the next release
 - Edit `CHANGELOG.rst` to create a new section at the top for the new release, and move the content pertaining to the previous release down into the "Release History" section. 
 
 - Commit and push changes. 
+
+Documentation fixes
+-------------------
+
+It is sometimes desirable to add fixes to the documentation on the website without re-releasing PySys. To do this, take a branch from the release branch (importantly!), and name it "doc-updates". Changes pushed from this branch will go immediately onto the GitHub Pages documentation without affecting the GitHub "releases" (nb: that does mean the zipped doc is not changed, but most people will be looking at the GH Pages site these days anyway).
