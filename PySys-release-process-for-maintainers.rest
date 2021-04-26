@@ -10,9 +10,9 @@ Prerequisites
 
 Steps for releasing
 -------------------
-- Check Travis CI (the main one) is passing on all platforms and Python versions
+- Ensure all supported versions are uncommented from the .github/workflows workflow.
 
-- Review the https://github.com/pysys-test/pysys-test/actions results especially cookbook to check the (deliberate) test failures there are reported in a good way in the GitHub Actions UI and there are no hangs. This is in case we - or GitHub - change something that breaks the integration. (note the samples are tested by the main Travis CI run, so here we're just checking they also work under GH)
+- Review the https://github.com/pysys-test/pysys-test/actions results. The main one should of course be passing, but the sample cookbook has deliberate test failures - manually inspect that these are reported in a good way in the GitHub Actions UI and there are no hangs. This is in case we - or GitHub - change something that breaks the integration. (note the samples themselves are tested by the main run, so here we're just checking the outcome reporting)
 
 - Update copyright year in all files. 
 
@@ -33,17 +33,13 @@ Steps for releasing
 
 - From GitHub, check all links in the README and CHANGELOG are correct. 
 
-- Travis CI will now run a build of the `release` branch; you can check status on https://travis-ci.com/pysys-test/pysys-test. Check all jobs have passed. 
+- GitHub Actions will now run a build of the `release` branch; you can check status the actions tab. Check all jobs have passed. 
 
 - Once completed, the API documentation will have been generated and uploaded to https://pysys-test.github.io/pysys-test/. Check that the doc looks correct, and particularly that the version number and build date are correct. 
 
-- The Travis job should have generated a "draft" (initially private) release in https://github.com/pysys-test/pysys-test/releases. Edit the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. 
+- Create a GitHub release based on the naming conventions of previous releases. Set the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. Publish this as a pre-release (sadly it must be published as a non-draft); from now on the binaries are public so hopefully the remaining steps can be completed quickly. 
 
-- Download each of the zip/tar.gz files and check they unzip OK, and don't contain any unexpected __xxx or Output/ directories. Detailed verification isn't necessary as the samples are already auto-tested. 
-
-- Download the .whl file and upload it to the PyPi test instance. Note that it is not possible to upload again without changing the version number (and not possible to delete the previous upload!) so only do this once everything is final. To upload::
-
-    twine upload --repository-url https://test.pypi.org/legacy/ PySys_XXX.whl
+- Creating the release will trigger a workflow that populates the release and uploads to GitHub Pages and the test PyPi instance. When complete, download each of the zip/tar.gz files and check they unzip OK, and don't contain any unexpected __xxx or Output/ directories. Detailed verification isn't necessary as the samples are already auto-tested. 
 
 - Go to https://test.pypi.org/project/PySys/ and check that all the links work, and all the metadata looks correct. 
 
@@ -51,9 +47,9 @@ Steps for releasing
   
     python -m pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple PySys
 
-- Check that you can launch PySys and that you can run some tests. The uninstall PySys with `python -m pip uninstall PySys`. 
+- Check that you can launch PySys and that you can run some tests. Then uninstall PySys with `python -m pip uninstall PySys`. 
 
-- Finally perform the real upload::
+- Finally perform the real upload (Note that it is not possible to upload again without changing the version number - and not possible to delete the previous upload!) so only do this once everything is final!)::
 
     twine upload PySys_XXX.whl
 
