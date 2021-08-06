@@ -22,7 +22,7 @@ Steps for releasing
 
 - Manual tests: happily, almost all our tests and platforms are now tested automatically using Travis. The only exceptions are the manual test(er), and the Solaris platform. Running tests on Solaris is necessary only if there are significant OS-specific changes like to affect it (e.g. to startProcess/startProcessMonitor). It is always worth running the manual test under samples/cookbook/test to make sure it still works using:: 
 
-   pysys run -a manual
+   pysys run -i manual
 
 - We always issue releases from the `release` branch, so merge changes from `master` onto that branch::
 
