@@ -2,7 +2,7 @@ This page documents what the core maintainers do when we're ready to release a n
 
 Prerequisites
 --------------
-- Ensure you have an account on both https://test.pypi.org/ and https://pypi.org/ and that your account is listed as a maintainer of the PySys project
+- Ensure you have an account on both https://test.pypi.org/ and https://pypi.org/ and that your account is listed as a maintainer of the PySys project. Secrets for PYPI_USERNAME/PASSWORD should be defined at the repo level. 
 
 - Install `twine` which is used for uploading to PyPi. We recommend using Python3 and a venv. To install it, just run::
 
@@ -37,7 +37,7 @@ Steps for releasing
 
 - Once completed, the API documentation will have been generated and uploaded to https://pysys-test.github.io/pysys-test/. Check that the doc looks correct, and particularly that the version number and build date are correct. 
 
-- Create a GitHub release based on the naming conventions of previous releases. Set the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. Publish this as a pre-release (sadly it must be published as a non-draft); from now on the binaries are public so hopefully the remaining steps can be completed quickly. 
+- Create a GitHub release based on the naming conventions of previous releases - PySys_xxxx for the tag name and "PySys vX.Y" for the release name. Set the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. Publish this as a pre-release (sadly it must be published as a non-draft); from now on the binaries are public so hopefully the remaining steps can be completed quickly. 
 
 - Creating the release will trigger a workflow that populates the release and uploads to GitHub Pages and the test PyPi instance. When complete, download each of the zip/tar.gz files and check they unzip OK, and don't contain any unexpected __xxx or Output/ directories. Detailed verification isn't necessary as the samples are already auto-tested. 
 
@@ -61,7 +61,7 @@ Steps for releasing
 
 - Run samples/release_samples.py and follow the instructions there to commit and push the samples for the new PySys release to the separate repos where they live under https://github.com/pysys-test/. Check the GitHub Actions run for them is passing (or in the case of "cookbook", not hanging and with only the expected failures). 
 
-- Go to https://github.com/pysys-test/pysys-test/releases, edit the new release and hit "Publish", which will also create the tag. 
+- Go to https://github.com/pysys-test/pysys-test/releases, edit the release to remove the pre-release flag and hit "Publish". 
 
 - E-mail pysys-dev@googlegroups.com to make sure everyone knows about it, and maybe the https://www.linkedin.com/groups/3698281/ linked in group
 
@@ -74,7 +74,7 @@ Steps for starting the next release
 
 - Update pysysproject.xml and pysys-test.yml files under samples/ to specify the new version (without the .devN suffix).
 
-- Edit `CHANGELOG.rst` to create a new section at the top for the new release, and move the content pertaining to the previous release down into the "Release History" section. 
+- Edit `CHANGELOG.rst` to create a new section at the top for the new release, and consider moving the content pertaining to the previous release down into the "Release History" section if it's sufficiently historic. 
 
 - Commit and push changes. 
 
