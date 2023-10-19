@@ -27,20 +27,23 @@ Steps for releasing
 
 - We always issue releases from the `release` branch, so merge changes from `master` onto that branch::
 
-   git checkout release
+   git switch release
+   git pull
    git merge master
 
 - And then update the final version number (typically by removing and .devX or .beta suffixes) by editing both `VERSION` and `pysys/__init__.py`. Commit and push changes. 
 
 - From GitHub, check all links in the README and CHANGELOG are correct. 
 
-- GitHub Actions will now run a build of the `release` branch; you can check status the actions tab. Check all jobs have passed. 
+- Check the HTML doc and changelog look good. 
 
-- Once completed, the API documentation will have been generated and uploaded to https://pysys-test.github.io/pysys-test/. Check that the doc looks correct, and particularly that the version number and build date are correct. 
+- GitHub Actions will now run a build of the `release` branch; you can check status the actions tab. Check all jobs have passed. 
 
 - Create a GitHub release based on the naming conventions of previous releases - PySys_xxxx for the tag name and "PySys vX.Y" for the release name. Set the description by copying from the summary at the start of the CHANGELOG - the goal is to provide a crisp, brief description of the main additions to help people understand if it's worth upgrading. Publish this as a pre-release (sadly it must be published as a non-draft); from now on the binaries are public so hopefully the remaining steps can be completed quickly. 
 
 - Creating the release will trigger a workflow that populates the release and uploads to GitHub Pages and the test PyPi instance. When complete, download each of the zip/tar.gz files and check they unzip OK, and don't contain any unexpected __xxx or Output/ directories. Detailed verification isn't necessary as the samples are already auto-tested. 
+
+- Once completed, the API documentation will have been generated and uploaded to https://pysys-test.github.io/pysys-test/. Check that the doc looks correct, and particularly that the version number and build date are correct. 
 
 - Go to https://test.pypi.org/project/PySys/ and check that all the links work, and all the metadata looks correct. 
 
@@ -50,7 +53,7 @@ Steps for releasing
 
 - Check that you can launch PySys and that you can run some tests. Then uninstall PySys with `python -m pip uninstall PySys`. 
 
-- Finally perform the real upload (Note that it is not possible to upload again without changing the version number - and not possible to delete the previous upload!) so only do this once everything is final!)::
+- Finally perform the real upload of the .whl downloaded from the GitHub release (Note that it is not possible to upload again without changing the version number - and not possible to delete the previous upload!) so only do this once everything is final!)::
 
     twine upload PySys_XXX.whl
 
@@ -58,9 +61,9 @@ Steps for releasing
 
     python -m pip install PySys
 
-  Note that the is often a delay of several minutes between the new release appearing on PyPi and pip actually being able to see it
+  Note that there is often a delay of several minutes between the new release appearing on PyPi and pip actually being able to see it (you can use PySys==VERSIONNUMBER if you want to try it out earlier)
 
-- Run samples/release_samples.py and follow the instructions there to commit and push the samples for the new PySys release to the separate repos where they live under https://github.com/pysys-test/. Check the GitHub Actions run for them is passing (or in the case of "cookbook", not hanging and with only the expected failures). 
+- Run samples/release_samples.py and follow the instructions there to commit and push the samples for the new PySys release to the separate repos where they live under https://github.com/pysys-test/. You may need to run "git config --local commit.gpgsign false" inside the repo directories if gpg signing is turned on. Check the GitHub Actions run for them is passing (or in the case of "cookbook", not hanging and with only the expected failures). 
 
 - Go to https://github.com/pysys-test/pysys-test/releases, edit the release to remove the pre-release flag and hit "Publish". 
 
